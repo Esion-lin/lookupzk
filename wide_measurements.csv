@@ -1,0 +1,3 @@
+workload,blocks,rounds,seed,proof_bytes,public_bytes,prover_ms,verifier_ms
+projection,4096,0,8641,3333125,320998,39469.224,23510.859
+projection,4096,1,8641,2777093,320998,72371.774,26998.683

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/native_terminal
+/rerun/
+/*_rerun.csv
+.DS_Store
