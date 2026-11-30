@@ -1,3 +1,0 @@
-blocks,reps,items_per_source,gate_count,secret_coeffs,correction_count,source_bytes,terminal_bytes,prefix_bytes,root_bytes,prove_s,verify_s
-4,219,3,11276,3008,144,23276838,14981,13898,4774,13.416,8.86
-64,219,63,19196,7808,150,43057062,16901,14410,5030,26.282,17.006
