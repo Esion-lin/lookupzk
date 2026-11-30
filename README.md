@@ -11,6 +11,7 @@ python3 -B selfcheck.py
 python3 -B wide_checks.py
 python3 -B source_checks.py
 python3 -B public_rows_check.py
+python3 -B public_rows_check.py --profile synchronized
 python3 -B security_estimator.py
 python3 -B depth.py --profile synchronized --blocks 4096
 python3 -B verifier_cost.py

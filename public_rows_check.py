@@ -1,16 +1,18 @@
 """Check the public-row audit on synthetic reduced LatticeFold+ linear statements."""
+import argparse
 import random
 
-import terminal as p
-from evaluate import fork_linear_opening, lincomb, subtract
-from rings import rq_add, rq_mul, rq_sub
+import parameters
 
 
 def draw(rng):
+    import terminal as p
     return p.challenge(rng.getrandbits(256).to_bytes(32, "little"))
 
 
 def tensor(point):
+    import terminal as p
+    from rings import rq_mul, rq_sub
     weights = [p.ONE]
     for r in point:
         weights = [rq_mul(a, b) for a in weights for b in (rq_sub(p.ONE, r), r)]
@@ -19,6 +21,7 @@ def tensor(point):
 
 def multilinear_value(values, point):
     """Evaluate by interpolation; independent of the tensor-based verifier rows."""
+    from rings import rq_add, rq_mul, rq_sub
     for r in point:
         half = len(values) // 2
         values = [rq_add(a, rq_mul(r, rq_sub(b, a)))
@@ -27,6 +30,15 @@ def multilinear_value(values, point):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=["reference", "synchronized"], default="reference")
+    args = parser.parse_args()
+    # The shared arithmetic modules bind the selected profile when first imported.
+    parameters.active = {"reference": parameters.REFERENCE, "synchronized": parameters.SYNCHRONIZED}[args.profile]
+    import terminal as p
+    from evaluate import fork_linear_opening, lincomb, subtract
+    from rings import rq_mul, rq_sub
+
     rng = random.Random(5072)
     m, sources, source_bound = 8, 5, 3
     A, _, _, _ = p.public_keys(rng.randbytes(32), m)
@@ -65,7 +77,7 @@ def main():
         assert p.apply(rows, recovered) == p.scale(alpha, targets[i])
         assert sum(abs(p.centered(c)) for c in alpha) <= (2 * p.T) ** 7
         assert max(abs(p.centered(c)) for ring in recovered for c in ring) <= 2 * 48 * p.T ** 5 * limit
-    print("Verified 4 chosen slots, 2 matrices and both ring points against synchronized fork trees.")
+    print(f"Degree {p.D}: verified 4 chosen slots, 2 matrices and both ring points against synchronized fork trees.")
 
 
 if __name__ == "__main__":
